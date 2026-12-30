@@ -9,7 +9,7 @@ isProject: false
 > **調查日期**：2026-03-20  
 > **適用系統**：iClawAgent Telegram Gatekeeper — Quota Store  
 > **關聯文件**：
-> - `financial/pricing-reference-2026-03.md` — Upstash Redis 定價快照（§3.2）
+> - `financial/pricing-reference-2026-03.md` (not included in this public snapshot) — Upstash Redis 定價快照（§3.2）
 > - `system-design/iClawAgent-c4-architecture.md` — Level 2 Container 圖（Quota Store 標記）
 > - `system-design/iClawAgent-c4-architecture.md` — Level 3 Gatekeeper Component 圖（Quota Checker）
 

@@ -11,7 +11,7 @@
 > - ../financial/flyio-zeabur-openclaw-container-cost-comparison-2026-03-30.md (not included in this public snapshot)
 >
 > 決策輸入（2026-10-20 確認）：
-> 1. Zeabur 平台即將關閉，預計 **1–3 個月內**
+> 1. 本專案決定遷離 Zeabur，預計 **1–3 個月內**
 > 2. 會員 runtime 不限區域、以最便宜為準 → 節點主區域選 **EU（Hetzner / OVH）**
 > 3. 可接受大幅重構
 > 4. 控制面採「**拼免費額度**」：gatekeeper / portal-api 放 Cloudflare Workers Free、backoffice-api 放 Render Free、orchestrator 放 OVH VPS-1（見 §5.2）
@@ -61,7 +61,7 @@
 
 ### 1.1 為什麼要重做
 
-- **Zeabur 平台即將關閉。** 這是使用者提供的資訊。公開資訊只查到 [Zeabur AI Hub 停運公告](https://zeabur.com/changelogs/aihub-shutdown)（2026-08 資安事件後停運）；平台整體的關閉時程以官方通知為準。
+- **本專案決定遷離 Zeabur。** 公開資訊只查到 [Zeabur AI Hub 停運公告](https://zeabur.com/changelogs/aihub-shutdown)；平台整體的規劃沒有公開資訊。
 - **既有文件有幾個結論已經失效：**
 
 | 舊結論 | 出處 | 現況 |

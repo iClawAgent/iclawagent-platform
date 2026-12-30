@@ -4,7 +4,7 @@
 
 [繁體中文](README.zh-TW.md)
 
-A platform for hosting many [OpenClaw](https://github.com/openclaw/openclaw) AI agents inside an organisation. Each member gets their own isolated agent instance. IT provisions, manages and audits all of them from one console. Model API keys stay in a sidecar next to each instance and never enter the agent container.
+A platform for hosting many [OpenClaw](https://github.com/openclaw/openclaw) AI agents inside an organisation. Each member gets their own isolated agent instance. IT provisions, manages and audits all of them from one console. Model API keys are held by a sidecar process next to each agent and are not written to the agent's configuration.
 
 **Try the demo (sample data, no login, changes disabled):**
 
@@ -18,10 +18,10 @@ A platform for hosting many [OpenClaw](https://github.com/openclaw/openclaw) AI 
 ## What it does
 
 - **One isolated instance per member.** The orchestrator provisions an OpenClaw container for each member and handles start, stop, restart and destroy.
-- **Key isolation.** Members bring their own model keys (OpenAI, Anthropic and OpenRouter; Google Gemini and DeepSeek are defined but not enabled). Keys are stored encrypted. They are used in plaintext only by the control plane when it delivers them and by the per-instance sidecar, which proxies model calls. They are never placed in the agent container.
+- **Key isolation.** Members bring their own model keys (OpenAI, Anthropic and OpenRouter; Google Gemini and DeepSeek are defined but not enabled). Keys are stored encrypted. They are used in plaintext only by the control plane when it delivers them and by the per-instance sidecar process, which proxies model calls. OpenClaw's own configuration holds only a placeholder. In the last deployment the sidecar and OpenClaw ran as separate processes in one container, so this is process-level separation, not a container boundary.
 - **Admin console.** Lists members and instances, shows health, and lets an admin stop, destroy or upgrade an instance.
 - **Audit log.** Most write actions from the member portal and the admin console are recorded and searchable.
-- **Access requests.** A member requests access; an admin approves before an instance is provisioned.
+- **Access requests** (optional, off by default). A member requests access; an admin approves before an instance is provisioned.
 - **Per-instance message quota**, enforced at the Telegram gateway.
 - **Backup and restore** of an instance's state to object storage.
 - **Telegram access.** A shared bot routed per member, or a bot the member brings.
@@ -96,7 +96,7 @@ Building and running the platform produced twelve incidents. Each report records
 | 2026-03-22 | [Configuration sync failed over the private IPv6 network](docs/incidents/INC-2026-03-22-config-sync-6pn-ipv6.md) |
 | 2026-03-23 | [Telegram webhook listener failed to start and the gateway hung](docs/incidents/INC-2026-03-23-telegram-webhook-gateway-hang.md) |
 | 2026-04-11 | [The hosting platform exposed one port, so the Telegram webhook could not be reached](docs/incidents/INC-2026-04-11-zeabur-telegram-webhook-port-limitation.md) |
-| 2026-04-14 | [Model calls failed after signing in with a ChatGPT account](docs/incidents/INC-2026-04-14-codex-oauth-llm-api-issue/) |
+| 2026-04-14 | [Model calls failed after signing in with a ChatGPT account](docs/incidents/INC-2026-04-14-codex-oauth-llm-api-issue/README.md) |
 | 2026-04-30 | [A Google skill was installed but the bot could not use it](docs/incidents/INC-2026-04-30-gog-skill-not-visible-invalid-client.md) |
 | 2026-05-19 | [A cleanup job destroyed a healthy long-running instance](docs/incidents/INC-2026-05-19-onboarding-cleanup-destroyed-healthy-instance.md) |
 | 2026-05-20 | [Sign-in polling reported "code expired" after a successful token exchange](docs/incidents/INC-2026-05-20-codex-oauth-poll-throws-after-redis-del.md) |
@@ -137,9 +137,10 @@ Demo mode serves fixture data, skips login and rejects every write. Without the 
 
 ## Things to know before reusing this
 
-- **It is a snapshot.** The code targets OpenClaw 2026.6.6. It is not maintained and may not run against newer OpenClaw releases.
-- **Nothing is deployed.** The last deployment ran on Zeabur and was shut down in December 2026. Documents that describe Zeabur or Fly.io as the current platform describe the state at the time they were written. In the operations documents and incident reports, hostnames, IDs and accounts were replaced with example values.
+- **It is a snapshot.** The code was last deployed with OpenClaw 2026.6.6. It is not maintained and may not run against newer OpenClaw releases.
+- **No backend is deployed.** The last deployment ran on Zeabur and was shut down in December 2026. Documents that describe Zeabur or Fly.io as the current platform describe the state at the time they were written. In the operations documents and incident reports, hostnames, IDs and accounts were replaced with example values.
 - **Signing in with a ChatGPT account.** The repository contains code that lets a member connect an instance with their ChatGPT account (Codex OAuth) instead of an API key. It is kept as a record of the work. OpenAI's documentation tells users not to share these tokens, and hosting them on behalf of other people is not clearly permitted. Do not offer it as a service without checking the terms yourself. The demo sites do not show this feature.
+- **The X skill.** It uses the member's browser session cookies, not the official API. Check X's terms before using it.
 - **Some referenced documents are not here.** Internal planning notes and the task-specific agent skills were left out. Where a document linked to one of them, the link was replaced with a note.
 - **Four of the workflows under `.github/workflows` are for reference.** They built and deployed the project to environments that are shut down or no longer maintained; their automatic triggers were removed and they should not be run. `build-demo-sites.yml` is the only one meant to run: it builds the two demo sites and needs no secrets.
 

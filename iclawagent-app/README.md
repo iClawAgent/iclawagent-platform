@@ -117,7 +117,7 @@ Workflows 定義在 repo 根目錄 `.github/workflows/`：
 
 | Workflow | 觸發條件 | 說明 |
 |----------|---------|------|
-| `build-and-push-backend-services.yml` | push `main` / 手動 dispatch | 建置 4 個後端服務 image 並推上 GHCR |
+| `build-and-push-backend-services.yml` | push `main` / 手動 dispatch（此公開版本已停用自動觸發） | 建置 4 個後端服務 image 並推上 GHCR |
 | `build-and-push-iclaw-openclaw-image.yml` | 手動 dispatch | 建置 OpenClaw 複合 image（member instance 用） |
 
 Image 推上 GHCR 後，Zeabur 端的服務更新為手動操作（Dashboard 或 GraphQL API）。

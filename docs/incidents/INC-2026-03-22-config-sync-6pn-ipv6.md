@@ -354,8 +354,8 @@ flowchart TB
     end
 
     subgraph flyProxy ["Fly Proxy (TLS 終止)"]
-        GKProxy["gk.iclawagent.com"]
-        PortalProxy["api.iclawagent.com"]
+        GKProxy["gk.example.com"]
+        PortalProxy["api.example.com"]
     end
 
     subgraph fly6PN ["Fly 6PN WireGuard 內網 (IPv6)"]

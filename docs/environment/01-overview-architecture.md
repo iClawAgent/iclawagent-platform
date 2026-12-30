@@ -50,7 +50,7 @@ flowchart LR
 
 **現行的已知限制：**
 
-1. **Zeabur 平台即將關閉**，預計 1–3 個月內。
+1. **本專案決定遷離 Zeabur**，預計 1–3 個月內。
 2. **單 port 限制：** Zeabur 每個 service 只能對外開一個 HTTP port。Telegram webhook 因此只能繞 `Orchestrator → exec → localhost:8787`（[INC-2026-04-11](../incidents/INC-2026-04-11-zeabur-telegram-webhook-port-limitation.md)）。
 3. **容量：** 會員 runtime 只有一台伺服器，上限 3 個實例。
 

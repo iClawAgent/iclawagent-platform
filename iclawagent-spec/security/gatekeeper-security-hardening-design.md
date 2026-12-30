@@ -497,7 +497,6 @@ function shouldCountQuota(update: TelegramUpdate): boolean {
 
   if (update.callback_query) {
     const data = update.callback_query.data ?? "";
-    if (data.startsWith("ad:")) return false;
     if (data.startsWith("confirm:")) return false;
     if (data.startsWith("sys:")) return false;
     return true;

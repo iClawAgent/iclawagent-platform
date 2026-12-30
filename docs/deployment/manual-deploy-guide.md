@@ -60,7 +60,7 @@ CLOUDFLARE_ACCOUNT_ID=<your-cloudflare-account-id>
 
 ## 後端部署（GHCR image → Zeabur）
 
-1. **建置並推送 image**：push `main` 會觸發
+1. **建置並推送 image**：push `main` 會觸發（此公開版本已停用自動觸發）
    `.github/workflows/build-and-push-backend-services.yml` 自動建置 4 個服務的
    image 並推上 `ghcr.io/iclawagent/iclaw-{portal-api,gatekeeper,backoffice-api,orchestrator}`；
    也可本機 docker build + push（見 `iclaw-backend-services-image` skill）。
@@ -133,10 +133,10 @@ Zeabur Dashboard 檢視各服務運行狀態，或用 `zeabur-api` skill 查詢�
 
 | Workflow | 觸發 | 產物 |
 |----------|------|------|
-| `.github/workflows/build-and-push-backend-services.yml` | push `main` / 手動 | 4 個後端 GHCR image |
+| `.github/workflows/build-and-push-backend-services.yml` | push `main` / 手動（此公開版本已停用自動觸發） | 4 個後端 GHCR image |
 | `.github/workflows/build-and-push-iclaw-openclaw-image.yml` | 手動 | OpenClaw 複合 image（member instance 用） |
-| `.github/workflows/deploy-portal-web.yml` | push `dev` 自動（dev 環境）/ 手動（dev 或 production） | portal-web → Cloudflare Pages |
-| `.github/workflows/deploy-backoffice-web.yml` | push `dev` 自動（dev 環境）/ 手動（dev 或 production） | backoffice-web → Cloudflare Pages |
+| `.github/workflows/deploy-portal-web.yml` | push `dev` 自動（dev 環境）/ 手動（dev 或 production）（此公開版本已停用自動觸發） | portal-web → Cloudflare Pages |
+| `.github/workflows/deploy-backoffice-web.yml` | push `dev` 自動（dev 環境）/ 手動（dev 或 production）（此公開版本已停用自動觸發） | backoffice-web → Cloudflare Pages |
 
 Image 推上 GHCR 後，Zeabur 端的服務更新仍為手動（Dashboard 或 GraphQL API）。
 前端 workflow 細節見 [`frontend-cicd-guide.md`](./frontend-cicd-guide.md)。

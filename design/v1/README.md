@@ -16,7 +16,6 @@
 
 - **GitHub repo**: `iClawAgent/iclawagent-platform` (`iclawagent-app/apps/portal-web`)
 - **Design handoff**: `design/` directory in the repo root
-  - Key design tokens live in `design/project/design/lobster.jsx` → `getT(dark)` function
   - Implemented components: `design/project/app/`, `design/project/components/`
 
 ---
@@ -290,7 +289,6 @@ preview/
   type-body.html           — Inter body type specimens
   type-mono.html           — Monospace / eyebrow specimens
   spacing-tokens.html      — Spacing, radius, shadow tokens
-  spacing-in-use.html      — Spacing in context
   brand-logo.html          — Logo + mascot mark
   brand-lobster.html       — Lobster mascot variants
   brand-animations.html    — Animation keyframes demo
@@ -304,7 +302,6 @@ ui_kits/
   portal-web/
     README.md              — Portal Web UI Kit guide
     index.html             — Interactive portal prototype (landing + dashboard + onboarding)
-    NavHeader.jsx          — Sticky landing nav component
     LobsterScene.jsx       — Lobster + Cloud mascot components
     Dashboard.jsx          — Dashboard screen
     Onboarding.jsx         — 3-step setup flow

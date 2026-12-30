@@ -11,7 +11,7 @@
 
 | # | 日期 | 決策 | 放棄的替代方案 | 理由 | 詳細 |
 |---|---|---|---|---|---|
-| D1 | 2026-10-20 | **Zeabur 退場**：平台預計 1–3 個月內關閉 | — | 平台即將關閉（資訊由使用者提供；公開資訊只查到 AI Hub 停運） | [survey §1](../../iclawagent-spec/survey/hosting-platform-cost-comparison-2026-10.md#1-背景與重新評估原因) |
+| D1 | 2026-10-20 | **遷離 Zeabur**：預計 1–3 個月內完成 | — | 專案決定遷離（公開資訊只查到 Zeabur AI Hub 停運） | [survey §1](../../iclawagent-spec/survey/hosting-platform-cost-comparison-2026-10.md#1-背景與重新評估原因) |
 | D2 | 2026-10-20 | **託管選擇原則**：不限區域、以最便宜為準；可接受大幅重構；要降低單一供應商關閉的風險 | — | runtime 成本目標是每實例 $3 以內 | [survey §1.2](../../iclawagent-spec/survey/hosting-platform-cost-comparison-2026-10.md#12-評估原則) |
 | D3 | 2026-10-20 | **會員 runtime 改成自管節點 + gVisor + node-agent**（方案 B） | • Fly.io 常駐（每人 $7–9）<br>• Fly suspend（要改造 heartbeat）<br>• Northflank（每人 $12+）<br>• Railway（每人 $6+）<br>• Cloud Run、Cloudflare Containers、AI sandbox、AWS Fargate、Azure ACA | 每人 $1.8–2.7，唯一能守住 $3 成本目標、成本又可預測的方案 | [04](./04-runtime-nodes.md)、[05](./05-node-agent.md) |
 | D4 | 2026-10-20 | **節點區域選 EU**（OVH / Hetzner），兩家混用（混用時機已由 D12 調整；區域已由 D13 改為美國） | • 亞洲（OVH SGP，略貴）<br>• 兩區都放 | 符合 D2「最便宜」；Hetzner bare metal 之後可以升級 Kata | [04 §2](./04-runtime-nodes.md#2-節點-) |

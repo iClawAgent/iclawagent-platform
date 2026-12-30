@@ -22,7 +22,7 @@ Pages 內建的 **Preview 環境**(同專案,`--branch=dev` 部署),不另建專
 
 | 觸發 | 環境 | wrangler branch | URL |
 |------|------|----------------|-----|
-| push 到 `dev` branch(paths 過濾) | dev(自動) | `--branch=dev` | `https://dev.<portal-pages-project>.pages.dev`<br>`https://dev.<backoffice-pages-project>.pages.dev` |
+| push 到 `dev` branch(paths 過濾)（此公開版本已停用自動觸發） | dev(自動) | `--branch=dev` | `https://dev.<portal-pages-project>.pages.dev`<br>`https://dev.<backoffice-pages-project>.pages.dev` |
 | 手動 workflow_dispatch,environment=`dev` | dev | `--branch=dev` | 同上(可選任意 branch 的程式碼) |
 | 手動 workflow_dispatch,environment=`production` | production | `--branch=main` | `https://example.com`(portal)<br>`https://bo.example.com`(backoffice) |
 

@@ -15,7 +15,7 @@
 >
 > 2026-03-20 更新：架構重構 — 前端遷移至 Cloudflare Pages（Portal Website + Backoffice Website）；後端拆分為 Portal API 與 Backoffice API 兩個獨立 Zeabur services；資料庫設計區分 Portal 域（`members` 表）與 Backoffice 域（`users` 表）。
 >
-> 2026-03-20 決策更新（Backoffice Phase 規劃）：Instance Monitoring、Member Admin、Analytics（簡化版）提前至 **Phase 1** 實作；Alert Module（含通知派發）因需外部服務整合（SMTP / Slack），維持 **Phase 2**。管理員帳號不提供 UI 新增功能，Phase 1 以 DB Script 寫入預設管理員（`member-a@example.com`），詳見「管理員帳號初始化」章節。
+> 2026-03-20 決策更新（Backoffice Phase 規劃）：Instance Monitoring、Member Admin、Analytics（簡化版）提前至 **Phase 1** 實作；Alert Module（含通知派發）因需外部服務整合（SMTP / Slack），維持 **Phase 2**。管理員帳號不提供 UI 新增功能，Phase 1 以 DB Script 寫入預設管理員（`admin@example.com`），詳見「管理員帳號初始化」章節。
 
 > Bot 策略已於 2026-03-17 重構，詳見 [Telegram Bot 策略重構](./telegram-binding-and-plan-migration.md)。
 
@@ -503,13 +503,13 @@ Backoffice API 專責服務管理端（Backoffice Website），處理 BYOB 管�
 INSERT INTO users (id, email, role, created_at)
 SELECT id, email, 'admin', NOW()
 FROM auth.users
-WHERE email = 'member-a@example.com'
+WHERE email = 'admin@example.com'
 ON CONFLICT (id) DO UPDATE SET role = 'admin';
 ```
 
 | 屬性 | 值 |
 |------|---|
-| 初始管理員 email | `member-a@example.com` |
+| 初始管理員 email | `admin@example.com` |
 | 執行時機 | 首次部署 Backoffice API 後，執行一次性 SQL seed |
 | 新增更多管理員 | 重複上述 SQL，替換 email |
 | UI 新增管理員 | ❌ Phase 1 不實作，Phase 2 視需求評估 |

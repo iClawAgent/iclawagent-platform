@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-在組織內部代管多台 [OpenClaw](https://github.com/openclaw/openclaw) AI agent 的平台。每位成員各有一台互相隔離的 agent 實例，IT 從同一個後台佈建、管理與稽核。模型的 API 金鑰只放在各實例旁的 sidecar 裡，不進 agent 容器。
+在組織內部代管多台 [OpenClaw](https://github.com/openclaw/openclaw) AI agent 的平台。每位成員各有一台互相隔離的 agent 實例，IT 從同一個後台佈建、管理與稽核。模型的 API 金鑰由各實例旁的 sidecar 程序保管，不寫進 agent 的設定。
 
 **展示站（假資料、不用登入、不能修改）：**
 
@@ -18,10 +18,10 @@
 ## 功能
 
 - **一人一台，互相隔離。** orchestrator 為每位成員佈建一個 OpenClaw 容器，並處理啟動、停止、重啟與刪除。
-- **金鑰隔離。** 成員自備模型金鑰（OpenAI、Anthropic、OpenRouter；Google Gemini 與 DeepSeek 已定義但沒有啟用）。金鑰加密儲存，只有控制面在下發時，以及各實例的 sidecar 會用到明文，模型呼叫由 sidecar 代轉。金鑰不會放進 agent 容器。
+- **金鑰隔離。** 成員自備模型金鑰（OpenAI、Anthropic、OpenRouter；Google Gemini 與 DeepSeek 已定義但沒有啟用）。金鑰加密儲存，只有控制面在下發時，以及各實例的 sidecar 會用到明文，模型呼叫由 sidecar 代轉。OpenClaw 的設定裡只有佔位值。最後一次部署時，sidecar 與 OpenClaw 是同一個容器裡的兩個程序，所以這是程序層的隔離，不是容器層的隔離。
 - **管理後台。** 列出成員與實例、顯示健康狀態，管理員可以停止、刪除或升級實例。
 - **稽核紀錄。** 成員端與管理端的多數寫入動作都留紀錄，可以查詢。
-- **存取申請。** 成員提出申請，管理員核准後才佈建實例。
+- **存取申請**（可選，預設關閉）。成員提出申請，管理員核准後才佈建實例。
 - **每台實例的訊息配額**，在 Telegram 閘道執行。
 - **備份與還原**，把實例的狀態存到物件儲存。
 - **Telegram。** 共用 bot 依成員分流，或由成員自帶 bot。
@@ -96,7 +96,7 @@ flowchart LR
 | 2026-03-22 | [設定同步在私有 IPv6 網路上失敗](docs/incidents/INC-2026-03-22-config-sync-6pn-ipv6.md) |
 | 2026-03-23 | [Telegram webhook 監聽器啟動失敗，閘道卡住](docs/incidents/INC-2026-03-23-telegram-webhook-gateway-hang.md) |
 | 2026-04-11 | [代管平台只開放一個連接埠，Telegram webhook 連不到](docs/incidents/INC-2026-04-11-zeabur-telegram-webhook-port-limitation.md) |
-| 2026-04-14 | [用 ChatGPT 帳號登入後，模型呼叫失敗](docs/incidents/INC-2026-04-14-codex-oauth-llm-api-issue/) |
+| 2026-04-14 | [用 ChatGPT 帳號登入後，模型呼叫失敗](docs/incidents/INC-2026-04-14-codex-oauth-llm-api-issue/README.md) |
 | 2026-04-30 | [Google skill 裝好了，bot 卻不能用](docs/incidents/INC-2026-04-30-gog-skill-not-visible-invalid-client.md) |
 | 2026-05-19 | [清理排程誤刪了一台長期運行的健康實例](docs/incidents/INC-2026-05-19-onboarding-cleanup-destroyed-healthy-instance.md) |
 | 2026-05-20 | [token 交換成功後，登入輪詢卻回報「驗證碼過期」](docs/incidents/INC-2026-05-20-codex-oauth-poll-throws-after-redis-del.md) |
@@ -137,9 +137,10 @@ NEXT_PUBLIC_DEMO_MODE=1 pnpm --filter @iclawagent/backoffice-web dev
 
 ## 重用之前要知道的事
 
-- **這是快照。** 程式對應 OpenClaw 2026.6.6，沒有持續維護，不保證能在新版 OpenClaw 上執行。
-- **沒有任何部署。** 最後一次部署在 Zeabur，2026 年 12 月已關閉。文件裡寫 Zeabur 或 Fly.io 是目前平台的地方，描述的是撰寫當時的狀態。維運文件與事故報告裡的主機名稱、ID 與帳號都換成了範例值。
+- **這是快照。** 程式最後一次部署時搭配 OpenClaw 2026.6.6，沒有持續維護，不保證能在新版 OpenClaw 上執行。
+- **沒有部署任何後端。** 最後一次部署在 Zeabur，2026 年 12 月已關閉。文件裡寫 Zeabur 或 Fly.io 是目前平台的地方，描述的是撰寫當時的狀態。維運文件與事故報告裡的主機名稱、ID 與帳號都換成了範例值。
 - **用 ChatGPT 帳號登入。** repo 裡有一段程式，讓成員用自己的 ChatGPT 帳號（Codex OAuth）連接實例，不用 API 金鑰。這段保留下來當作紀錄。OpenAI 的文件要使用者不要分享這類 token，替別人代管這些 token 也沒有明確的授權。提供成服務之前請自行確認條款。展示站不展示這個功能。
+- **X 的 skill。** 它用的是成員瀏覽器的登入 cookie，不是官方 API。使用前請確認 X 的條款。
 - **有些被引用的文件不在這裡。** 內部規劃筆記與特定工作用的 agent skill 沒有公開。文件裡原本連到它們的連結，已改成說明文字。
 - **`.github/workflows` 底下有四個流程只供參考。** 它們負責建置並部署到已經關閉或不再維護的環境，自動觸發條件已拿掉，請不要執行。只有 `build-demo-sites.yml` 是要執行的：它建置兩個展示站，不需要任何密鑰。
 

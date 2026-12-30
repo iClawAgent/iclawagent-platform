@@ -22,7 +22,7 @@
 | 文件 | 路徑 | 覆蓋的問題 |
 |------|------|---------|
 | Gatekeeper 安全強化設計 | `security/gatekeeper-security-hardening-design.md` | §4.1 Webhook 簽名 + §1.1 Reply Proxy + §2.4 Callback 配額 |
-| Portal API 安全設計 | `security/portal-api-security-design.md` | §5.1 外部 Webhook + §5.2 Supabase RLS + §5.3 Clerk JWT |
+| Portal API 安全設計 | `security/portal-api-security-design.md` | §5.1 外部 Webhook（該節未收錄於此公開版本）+ §5.2 Supabase RLS + §5.3 Clerk JWT |
 | Agent 沙箱強化設計 | `security/agent-sandbox-hardening-design.md` | §3.3 Agent 程式碼執行 + §1.2 橫向移動 + A1-A5 Channel 繞過 |
 | Sidecar 配額閘道設計 | `security/sidecar-quota-gateway-design.md` | §2.1 配額 TOCTOU + §4.2 配額繞過 |
 | Config 與 Channel 鎖定設計 | `security/config-channel-lockdown-design.md` | §3.1 Gateway 暴露 + §3.2 Hooks + A1-A5 Channel 繞過 |
@@ -58,7 +58,7 @@
 |---|------|:------:|------------|
 | 4.1 | Gatekeeper 未驗證 Webhook 簽名 | 嚴重 | `gatekeeper-security-hardening-design` §2 — timing-safe 驗證 + Secret 管理 + 遷移計畫 |
 | 1.1 | Platform Bot Token 注入所有 Machine | 嚴重 | `gatekeeper-security-hardening-design` §3 — Reply Proxy 架構 + Method 白名單 + chat_id 範圍驗證 + grammY 整合 |
-| 5.1 | 外部 Webhook 簽名驗證缺失 | 嚴重 | `portal-api-security-design` §2 — 簽名驗證 + 與冪等設計整合 |
+| 5.1 | 外部 Webhook 簽名驗證缺失 | 嚴重 | `portal-api-security-design` §2（該節未收錄於此公開版本）|
 | 2.1 | 配額檢查 TOCTOU 競爭條件 | 嚴重 | `sidecar-quota-gateway-design` — Redis Lua 原子腳本 + `idempotency-design` §7 |
 | 3.1 | OpenClaw Gateway 公開暴露 | 嚴重 | `config-channel-lockdown-design` §5.3 — 移除公開端口映射 |
 | 5.2 | Supabase 未啟用 RLS | 中等 | `portal-api-security-design` §3 — 7 張表 RLS policy + 管理員 policy + JWT 整合 + 敏感欄位 View |

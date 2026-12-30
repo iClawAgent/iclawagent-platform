@@ -50,7 +50,7 @@ Bot → 使用者：⏳ 正在啟動中，請稍候…Starting up, please wait�
 
 ```
 Telegram API
-  │ POST https://gk.iclawagent.com/wh/example_shared_bot
+  │ POST https://gk.example.com/wh/example_shared_bot
   │ Header: X-Telegram-Bot-Api-Secret-Token: {TELEGRAM_WEBHOOK_SECRET}
   ▼
 Gatekeeper (:8082)
@@ -74,7 +74,7 @@ OpenClaw Gateway webhook listener (:8787)
   │ 但設定這些配置會導致 Gateway 冷啟動掛住
   ▼
 OpenClaw Gateway 處理訊息，透過 Reply Proxy 回覆
-  POST https://gk.iclawagent.com/reply/{botId}/{method}
+  POST https://gk.example.com/reply/{botId}/{method}
 ```
 
 ---
@@ -136,7 +136,7 @@ webhookSecret (openclaw.json)                = <REDACTED_TOKEN>
 ### 5.3 Telegram Webhook 設定
 
 ```
-setWebhook URL: https://gk.iclawagent.com/wh/example_shared_bot
+setWebhook URL: https://gk.example.com/wh/example_shared_bot
 secret_token: <REDACTED_TOKEN> （與 TELEGRAM_WEBHOOK_SECRET 一致）
 allowed_updates: ["message", "callback_query"]
 狀態: ✅ 已設定
@@ -168,7 +168,7 @@ allowed_updates: ["message", "callback_query"]
     "telegram": {
       "enabled": true,
       "botToken": "<REDACTED_TELEGRAM_BOT_TOKEN>",
-      "webhookUrl": "https://gk.iclawagent.com/wh/example_shared_bot",
+      "webhookUrl": "https://gk.example.com/wh/example_shared_bot",
       "webhookSecret": "<REDACTED_TOKEN>",
       "dmPolicy": "open",
       "allowFrom": ["*"]
@@ -183,7 +183,7 @@ allowed_updates: ["message", "callback_query"]
 ### Gatekeeper
 
 - **TELEGRAM_WEBHOOK_SECRET**：`<REDACTED_TOKEN>`
-- **Telegram webhook**：已設定指向 `https://gk.iclawagent.com/wh/example_shared_bot`
+- **Telegram webhook**：已設定指向 `https://gk.example.com/wh/example_shared_bot`
 
 ### Supabase instances 表
 

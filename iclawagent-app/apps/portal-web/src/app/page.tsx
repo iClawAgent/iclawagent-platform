@@ -107,7 +107,7 @@ export default function LandingPage() {
                 <p className="mb-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl">
                   Provision, manage and audit a fleet of OpenClaw agent
                   instances from one console. Each member gets their own
-                  instance; model keys never leave the sidecar.
+                  instance; model keys are held by a sidecar, not by the agent.
                 </p>
                 <div className="flex flex-col items-start gap-4 sm:flex-row">
                   <Button size="lg" className="rounded-full" asChild>

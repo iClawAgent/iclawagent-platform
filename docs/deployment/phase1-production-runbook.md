@@ -399,7 +399,7 @@ Upstash Redis  ──┤
 
 ### 6.3 CI 自動部署
 
-生產部署透過 CI pipeline 觸發（推送 `v*` tag 或手動 `workflow_dispatch`），CI job 會自動按照 staging 相同順序部署所有 Fly.io 服務和 Cloudflare Pages。詳見 `.github/workflows/ci.yml` 的 `deploy-production` job。
+生產部署透過 CI pipeline 觸發（推送 `v*` tag 或手動 `workflow_dispatch`），CI job 會自動按照 staging 相同順序部署所有 Fly.io 服務和 Cloudflare Pages。詳見 `.github/workflows/ci.yml`（該 workflow 已移除） 的 `deploy-production` job。
 
 ---
 

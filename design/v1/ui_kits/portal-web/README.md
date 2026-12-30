@@ -13,7 +13,6 @@ Interactive hi-fi prototype of the `portal-web` member-facing application.
 | File | Description |
 |---|---|
 | `index.html` | Root shell — click-through prototype with screen switcher |
-| `NavHeader.jsx` | Landing sticky nav |
 | `LobsterScene.jsx` | Lobster + Cloud mascot components |
 | `Landing.jsx` | Full landing page |
 | `Onboarding.jsx` | 3-step setup flow |

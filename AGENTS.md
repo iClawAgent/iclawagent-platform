@@ -45,7 +45,7 @@ Role definitions:
 
 ## Critical iClawAgent Invariants
 
-- Zeabur was the last deployment platform. It was shut down in December 2026 and nothing is deployed today. Legacy `fly_*` naming (code, database columns, shared types) is historical residue from the platform before Zeabur.
+- Zeabur was the last deployment platform. It was shut down in December 2026 and no backend is deployed today. Legacy `fly_*` naming (code, database columns, shared types) is historical residue from the platform before Zeabur.
 - Telegram public ingress must stay in `gatekeeper`.
 - The Telegram flow as last deployed is `Gatekeeper -> Orchestrator /instances/:id/telegram-webhook -> exec -> localhost:8787/telegram-webhook` on Zeabur.
 - Do not depend on direct Orchestrator -> Gateway communication.

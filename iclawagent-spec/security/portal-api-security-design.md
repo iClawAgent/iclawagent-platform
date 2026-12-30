@@ -477,7 +477,7 @@ Phase 1 **不提供 UI 新增管理員功能**，透過部署 DB Script 寫入�
 
 ```typescript
 await supabaseAdmin.auth.admin.createUser({
-  email: "member-a@example.com",
+  email: "admin@example.com",
   password: "<強密碼>",
   email_confirm: true,
 });
@@ -490,13 +490,13 @@ await supabaseAdmin.auth.admin.createUser({
 INSERT INTO users (id, email, role, created_at)
 SELECT id, email, 'admin', NOW()
 FROM auth.users
-WHERE email = 'member-a@example.com'
+WHERE email = 'admin@example.com'
 ON CONFLICT (id) DO UPDATE SET role = 'admin';
 ```
 
 | 屬性 | 值 |
 |------|---|
-| 初始管理員 email | `member-a@example.com` |
+| 初始管理員 email | `admin@example.com` |
 | 執行時機 | 首次部署 Backoffice API 後執行一次 |
 | 新增更多管理員 | 重複上述步驟，替換 email |
 
@@ -583,7 +583,6 @@ const app = new Hono();
 app.get("/healthz", (c) => c.text("ok"));
 app.get("/readyz", readinessCheck);
 
-// Payment Webhooks（不需要 member auth，各自驗簽名）
 
 const memberApi = new Hono();
 memberApi.use("*", supabaseAuth, checkBanned);
@@ -655,7 +654,7 @@ boApp.route("/api/admin", adminApi);
 |------|------|:----:|
 | Supabase Auth JWT 中間件 | `supabaseAuth` 使用 `supabase.auth.getUser(token)` | 0.5d |
 | Admin 角色驗證 | `requireAdmin` 查詢 `users.role` + Redis 快取（5 min TTL） | 0.5d |
-| Admin Bootstrap DB Script | 寫入初始管理員（`member-a@example.com`）至 `auth.users` + `users` 表 | 0.5d |
+| Admin Bootstrap DB Script | 寫入初始管理員（`admin@example.com`）至 `auth.users` + `users` 表 | 0.5d |
 | Zod 輸入驗證 | 所有 PATCH/POST 端點 | 1d |
 | 存取控制路由結構 | Portal API `memberApi` + Backoffice API `adminApi` 分離路由 + 中間件鏈 | 0.5d |
 | Supabase RLS 啟用 | 所有表啟用 RLS + 基礎 policy（見 §3） | 1d |
