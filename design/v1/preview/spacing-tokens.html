@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  body { margin: 0; padding: 16px 20px; background: #1c1917; font-family: ui-monospace, monospace; }
+  .section { margin-bottom: 12px; }
+  .title { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #4a3c34; margin-bottom: 8px; }
+  .row { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; }
+  .token { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bar { background: oklch(0.58 0.17 40); border-radius: 3px; width: 20px; }
+  .label { font-size: 8px; color: #8a7a70; }
+  /* radii */
+  .radii-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .radius-demo { width: 32px; height: 32px; background: #252220; border: 1px solid rgba(255,255,255,0.1); }
+</style></head>
+<body>
+  <div class="section">
+    <div class="title">Spacing Scale</div>
+    <div class="row" id="spacing"></div>
+  </div>
+  <div class="section">
+    <div class="title">Border Radius</div>
+    <div class="radii-row" id="radii"></div>
+  </div>
+  <script>
+    const spaces = [4,8,12,16,20,24,32,40,48,56,64,80,96,100];
+    document.getElementById('spacing').innerHTML = spaces.map(s => `<div class="token"><div class="bar" style="height:${Math.min(s/1.6, 60)}px"></div><div class="label">${s}px</div></div>`).join('');
+    const radii = [
+      {r:'4px',label:'sm'},
+      {r:'6px',label:'sm-2'},
+      {r:'8px',label:'md'},
+      {r:'10px',label:'base'},
+      {r:'12px',label:'input'},
+      {r:'14px',label:'xl'},
+      {r:'16px',label:'2xl'},
+      {r:'20px',label:'card'},
+      {r:'24px',label:'card-lg'},
+      {r:'32px',label:'card-xl'},
+      {r:'999px',label:'pill'},
+    ];
+    document.getElementById('radii').innerHTML = radii.map(r => `<div class="token"><div class="radius-demo" style="border-radius:${r.r}"></div><div class="label">${r.label}</div></div>`).join('');
+  </script>
+</body>
+</html>

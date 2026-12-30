@@ -1,0 +1,70 @@
+name: Build Demo Sites
+
+# Builds the two web apps in demo mode (no backend, fixture data only) for
+# Cloudflare Pages and uploads the output as artifacts. It needs no secrets and
+# deploys nothing: download the artifact and publish it with
+# `wrangler pages deploy <dir> --project-name=<your demo project>`.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: portal-web
+            site_url: https://iclawagent-demo.pages.dev
+          - app: backoffice-web
+            site_url: https://iclawagent-admin-demo.pages.dev
+    env:
+      # Each demo links to the other one from its banner.
+      NEXT_PUBLIC_DEMO_PORTAL_URL: https://iclawagent-demo.pages.dev
+      NEXT_PUBLIC_DEMO_ADMIN_URL: https://iclawagent-admin-demo.pages.dev
+    defaults:
+      run:
+        working-directory: iclawagent-app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: iclawagent-app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared package
+        run: pnpm --filter @iclawagent/shared build
+
+      - name: Build for Cloudflare Pages in demo mode
+        env:
+          NEXT_PUBLIC_DEMO_MODE: "1"
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+        run: pnpm --filter @iclawagent/${{ matrix.app }} pages:build
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-${{ matrix.app }}
+          path: iclawagent-app/apps/${{ matrix.app }}/.vercel/output/static
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

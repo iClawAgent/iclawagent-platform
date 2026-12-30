@@ -1,0 +1,109 @@
+# REFERENCE ONLY. This workflow is kept to show how the project was built and deployed.
+# The project is paused, the targets it deploys to are shut down, and this repository
+# has none of the secrets it needs. Its automatic triggers were removed; do not run it.
+
+name: Build and Push Backend Services
+
+on:
+  # Original automatic trigger, disabled in this public snapshot:
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - "iclawagent-app/packages/portal-api/**"
+  #     - "iclawagent-app/packages/gatekeeper/**"
+  #     - "iclawagent-app/packages/backoffice-api/**"
+  #     - "iclawagent-app/packages/orchestrator/**"
+  #     - "iclawagent-app/packages/shared/**"
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ghcr.io/iclawagent/iclaw
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    environment: production # Change this to match your GitHub environment name
+    strategy:
+      matrix:
+        service:
+          - portal-api
+          - gatekeeper
+          - backoffice-api
+          - orchestrator
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_PAT }}
+
+      - name: Generate version tag
+        id: version
+        run: echo "tag=$(date +'%Y%m%d')_${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_PREFIX }}-${{ matrix.service }}
+          tags: |
+            type=sha
+            type=raw,value=main-latest,enable={{is_default_branch}}
+            type=raw,value=${{ steps.version.outputs.tag }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./iclawagent-app
+          file: ./iclawagent-app/packages/${{ matrix.service }}/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Update Zeabur Service Image
+        env:
+          ZEABUR_TOKEN: ${{ secrets.ZEABUR_TOKEN }}
+          ZEABUR_ENV_ID: ${{ secrets.ZEABUR_ENV_ID }}
+          SERVICE_ID_portal_api: ${{ secrets.ZEABUR_SERVICE_ID_PORTAL_API }}
+          SERVICE_ID_gatekeeper: ${{ secrets.ZEABUR_SERVICE_ID_GATEKEEPER }}
+          SERVICE_ID_backoffice_api: ${{ secrets.ZEABUR_SERVICE_ID_BACKOFFICE_API }}
+          SERVICE_ID_orchestrator: ${{ secrets.ZEABUR_SERVICE_ID_ORCHESTRATOR }}
+          SERVICE_NAME: ${{ matrix.service }}
+          NEW_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          # 將 service name 的 dash 轉成底線以對應環境變數
+          VAR_NAME="SERVICE_ID_${SERVICE_NAME//-/_}"
+          SERVICE_ID="${!VAR_NAME}"
+          
+          if [ -z "$SERVICE_ID" ]; then
+            echo "No Zeabur Service ID configured for $SERVICE_NAME. Skipping update."
+            exit 0
+          fi
+          
+          echo "Updating Zeabur service $SERVICE_NAME ($SERVICE_ID) to tag $NEW_TAG..."
+          
+          RESPONSE=$(curl -s -X POST "https://api.zeabur.com/graphql" \
+            -H "Authorization: Bearer $ZEABUR_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "query": "mutation($s: ObjectID!, $e: ObjectID!, $t: String!) { updateServiceImage(serviceID: $s, environmentID: $e, tag: $t) }",
+              "variables": { "s": "'"$SERVICE_ID"'", "e": "'"$ZEABUR_ENV_ID"'", "t": "'"$NEW_TAG"'" }
+            }')
+            
+          echo "Zeabur API Response: $RESPONSE"
+          
+          if echo "$RESPONSE" | grep -q '"errors"'; then
+            echo "Error updating Zeabur service!"
+            exit 1
+          fi

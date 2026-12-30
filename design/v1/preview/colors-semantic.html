@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  body { margin: 0; padding: 16px; background: #1c1917; font-family: ui-monospace, monospace; }
+  .row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 6px; background: #252220; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 5px 10px; }
+  .dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .name { font-size: 10px; color: #8a7a70; }
+  .section-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #4a3c34; margin-bottom: 5px; }
+</style></head>
+<body>
+  <div class="section-label">Functional / Semantic</div>
+  <div class="row" id="semantic"></div>
+  <div class="section-label" style="margin-top:10px">Setup / Onboarding State Colors (Cyan)</div>
+  <div class="row" id="cyan"></div>
+  <script>
+    const sem = [
+      { name: '--primary', color: 'hsl(27,78%,50%)', note: 'CTA orange' },
+      { name: '--destructive', color: 'hsl(0,62.8%,30.6%)', note: 'Error (dark)' },
+      { name: '--muted', color: 'hsl(24,8%,18%)', note: 'Muted bg' },
+      { name: '--muted-fg', color: 'hsl(25,8%,53%)', note: 'Muted text' },
+      { name: '--ring', color: 'hsl(27,78%,50%)', note: 'Focus ring' },
+      { name: '--sidebar', color: 'hsl(24,8%,12%)', note: 'Sidebar bg' },
+    ];
+    const cyan = [
+      { name: 'banner-bg', color: 'rgba(8,145,178,0.10)', note: 'Setup banner tint' },
+      { name: 'option-selected', color: 'hsl(186,88%,10%)', note: 'Cyan-950' },
+      { name: 'option-border', color: 'hsl(186,88%,26%)', note: 'Cyan-700 border' },
+      { name: 'badge-text', color: 'hsl(186,88%,40%)', note: 'Cyan-300' },
+    ];
+    document.getElementById('semantic').innerHTML = sem.map(s => `<div class="chip"><div class="dot" style="background:${s.color}"></div><div class="name">${s.name}</div></div>`).join('');
+    document.getElementById('cyan').innerHTML = cyan.map(s => `<div class="chip"><div class="dot" style="background:${s.color}"></div><div class="name">${s.name}</div></div>`).join('');
+  </script>
+</body>
+</html>

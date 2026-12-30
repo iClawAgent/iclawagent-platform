@@ -1,0 +1,89 @@
+ARG OPENCLAW_BASE_IMAGE=ghcr.io/openclaw/openclaw:2026.4.15
+ARG BUN_VERSION=1.1.45
+ARG GOG_VERSION=0.14.0
+
+# ── Stage 1: Bun binary ───────────────────────────────────────────────────────
+# Grab the pinned Bun release from the official image; no curl|bash needed.
+FROM oven/bun:${BUN_VERSION}-slim AS bun-bin
+
+# ── Stage 2: OpenClaw + iclaw-openclaw-proxy ──────────────────────────────────────────────
+FROM ${OPENCLAW_BASE_IMAGE}
+
+ARG GOG_VERSION
+ARG TARGETARCH
+
+USER root
+
+# ── System packages ───────────────────────────────────────────────────────────
+# Browser runtime libs required by OpenClaw (Chromium/Playwright).
+# Kept in a separate layer so it is cached independently from the Bun/pnpm steps.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    libnspr4 libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+    libcups2 libxkbcommon0 libxdamage1 libxfixes3 \
+    libdrm2 libxcomposite1 libxrandr2 libgbm1 \
+    libasound2 libpango-1.0-0 libcairo2 \
+    fonts-liberation xdg-utils \
+    curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# Bake gogcli into the image as /usr/local/bin/gog-real. OpenClaw skill runs
+# still use the state-dir wrapper created by the sidecar setup service.
+RUN set -eux; \
+    arch="${TARGETARCH:-amd64}"; \
+    case "$arch" in \
+      amd64) gog_arch="linux_amd64"; gog_sha="b2adaa503627aa56d9186cf1047a790aa15f8dd18522480dd4ff14060c9dd21b" ;; \
+      arm64) gog_arch="linux_arm64"; gog_sha="28eab80326328d4bcbead32ae16b4e66ed9661376d251d60e38b85989b7ca07b" ;; \
+      *) echo "Unsupported gogcli TARGETARCH: $arch" >&2; exit 1 ;; \
+    esac; \
+    tmp_dir="$(mktemp -d)"; \
+    artifact="gogcli_${GOG_VERSION}_${gog_arch}.tar.gz"; \
+    curl -fsSL "https://github.com/steipete/gogcli/releases/download/v${GOG_VERSION}/${artifact}" -o "$tmp_dir/$artifact"; \
+    printf '%s  %s\n' "$gog_sha" "$tmp_dir/$artifact" | sha256sum -c -; \
+    tar -xzf "$tmp_dir/$artifact" -C "$tmp_dir"; \
+    install -m 0755 "$tmp_dir/gog" /usr/local/bin/gog-real; \
+    /usr/local/bin/gog-real --version; \
+    rm -rf "$tmp_dir"; \
+    # Bake /usr/local/bin/gog wrapper so the binary is present before gateway cold start.
+    # The wrapper resolves OPENCLAW_STATE_DIR at EXEC TIME (default /root/.openclaw) so
+    # non-default state-dir instances are handled correctly. It mirrors the three env-export
+    # semantics of writeGogWrapper (GOG_KEYRING_BACKEND, GOG_KEYRING_PASSWORD, XDG_CONFIG_HOME)
+    # but execs /usr/local/bin/gog-real (the image-layer binary), NOT the state-dir copy.
+    # On first setup, the sidecar boot self-heal replaces this file with a symlink to the
+    # state-dir runtime wrapper (see index.ts:16-31); on a fresh instance this baked file
+    # guarantees presence before gateway start (P0). See Edge Case 3 for restart-race notes.
+    printf '#!/bin/sh\n\
+_state="${OPENCLAW_STATE_DIR:-/root/.openclaw}"\n\
+export GOG_KEYRING_BACKEND=file\n\
+GOG_KEYRING_PASSWORD="$(cat "$_state/.iclaw/gog/secrets/keyring.password" 2>/dev/null || true)"\n\
+export GOG_KEYRING_PASSWORD\n\
+export XDG_CONFIG_HOME="$_state/.iclaw/gog/config"\n\
+exec /usr/local/bin/gog-real "$@"\n' > /usr/local/bin/gog; \
+    chmod 0755 /usr/local/bin/gog
+
+# ── Bun runtime ───────────────────────────────────────────────────────────────
+COPY --from=bun-bin /usr/local/bin/bun /usr/local/bin/bun
+
+# ── pnpm (workspace install — not used at runtime) ───────────────────────────
+ARG PNPM_VERSION=10.32.1
+RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+
+# ── iclaw-openclaw-proxy dependencies ──────────────────────────────────────────────────────
+WORKDIR /opt/iclaw-sidecar
+
+# Copy only the manifests needed to resolve the iclaw-openclaw-proxy's dependency graph.
+# @iclawagent/shared is no longer a dependency — no shared package copy needed.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY packages/iclaw-openclaw-proxy/package.json ./packages/iclaw-openclaw-proxy/package.json
+
+RUN pnpm install --frozen-lockfile --prod --filter @iclawagent/iclaw-openclaw-proxy \
+ && pnpm store prune
+
+# ── iclaw-openclaw-proxy source ────────────────────────────────────────────────────────────
+COPY packages/iclaw-openclaw-proxy/src      ./packages/iclaw-openclaw-proxy/src
+COPY packages/iclaw-openclaw-proxy/tsconfig.json ./packages/iclaw-openclaw-proxy/tsconfig.json
+
+# Return to /app so the OpenClaw base entrypoint runs from its expected CWD.
+WORKDIR /app
+USER root

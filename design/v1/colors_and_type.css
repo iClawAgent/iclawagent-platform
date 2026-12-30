@@ -1,0 +1,297 @@
+/**
+ * iClawAgent Design System — colors_and_type.css
+ * Canonical CSS custom properties for colors, typography, spacing, and radii.
+ *
+ * Source: iClawAgent/iclawagent-platform (portal-web UI refresh)
+ *   - design/project/app/globals.css
+ *   - design/project/components/lobster.tsx  (getT token map)
+ *   - design/project/app/page.tsx            (inline t{} token object)
+ *
+ * Usage: import this file in any HTML artifact or stylesheet.
+ * All oklch() values require a modern browser (Chrome 111+, Firefox 113+, Safari 15.4+).
+ */
+
+/* ─── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ─── Base radii ──────────────────────────────────────────── */
+:root {
+  --radius:    0.625rem;   /* 10px — shadcn base */
+  --radius-sm: calc(var(--radius) - 4px);   /* 6px  */
+  --radius-md: calc(var(--radius) - 2px);   /* 8px  */
+  --radius-lg: var(--radius);               /* 10px */
+  --radius-xl: calc(var(--radius) + 4px);   /* 14px */
+  /* Extended radii used directly in components */
+  --radius-card:    20px;
+  --radius-card-lg: 24px;
+  --radius-card-xl: 32px;
+  --radius-pill:    999px;
+  --radius-input:   0.75rem;   /* 12px */
+  --radius-btn-lg:  12px;
+  --radius-btn-sm:  10px;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+:root {
+  /* Font families */
+  --font-display:  'Fraunces', Georgia, serif;
+  --font-sans:     'Inter', system-ui, sans-serif;
+  --font-mono:     ui-monospace, 'Menlo', 'SFMono-Regular', monospace;
+  --font-fraunces: 'Fraunces', Georgia, serif;   /* alias, matches Next.js var */
+
+  /* Display scale (Fraunces) */
+  --text-display-xl:  clamp(44px, 6vw, 78px);   /* hero h1 */
+  --text-display-lg:  52px;                       /* section h2 */
+  --text-display-md:  26px;                       /* card titles */
+  --text-display-sm:  22px;                       /* nav brand */
+
+  /* Body scale (Inter) */
+  --text-body-xl:  19px;   /* hero sub */
+  --text-body-lg:  18px;   /* section body */
+  --text-body-md:  15px;   /* step body */
+  --text-body-sm:  14px;   /* card body, nav links */
+  --text-body-xs:  13px;   /* captions */
+
+  /* Mono / eyebrow scale */
+  --text-eyebrow:  12px;   /* ALL CAPS labels */
+  --text-mono-sm:  11px;   /* tight labels */
+
+  /* Font weights */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;
+  --weight-bold:    700;
+
+  /* Letter spacing */
+  --tracking-display:  -0.035em;
+  --tracking-heading:  -0.03em;
+  --tracking-tight:    -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.06em;
+  --tracking-eyebrow:  0.14em;   /* eyebrow ALL CAPS */
+  --tracking-eyebrow-wide: 0.18em;
+
+  /* Line heights */
+  --leading-tight:  1.02;   /* display */
+  --leading-snug:   1.2;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.6;
+  --leading-code:   1.4;
+}
+
+/* ─── Semantic type roles ─────────────────────────────────── */
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-heading);
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+p, .body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-relaxed);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-code);
+}
+
+/* ─── Color tokens — Light mode ───────────────────────────── */
+:root {
+  /* Page backgrounds */
+  --bg:          #fbf7f0;             /* hsl(40 50% 97%) */
+  --bg-alt:      #f3ede6;
+  --bg-footer:   #faf4eb;
+
+  /* Surfaces */
+  --card:        #ffffff;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-border-strong: rgba(0, 0, 0, 0.12);
+  --popover:     #ffffff;
+  --input-bg:    #f5f0ea;
+  --input-border: hsl(30 20% 88%);
+  --nav-bg:      rgba(251, 247, 240, 0.92);
+  --nav-border:  rgba(0, 0, 0, 0.06);
+
+  /* Text */
+  --fg1:         #201815;             /* hsl(18 15% 11%) — primary */
+  --fg2:         #4a4037;             /* secondary */
+  --fg3:         #8a7d73;             /* muted */
+  --fg4:         #c4b5aa;             /* faint */
+
+  /* Accent (orange, hue 40) */
+  --accent:      oklch(0.58 0.17 40);
+  --accent-text: oklch(0.56 0.17 40);
+  --accent-bg:   oklch(0.24 0.06 40);
+  --accent-glow: oklch(0.55 0.17 40 / 0.30);
+  --accent-light: oklch(0.94 0.04 40);
+
+  /* Semantic: shadcn-style HSL vars */
+  --background:          40 50% 97%;
+  --foreground:          18 15% 11%;
+  --card-hsl:            0 0% 100%;
+  --card-foreground:     18 15% 11%;
+  --primary:             27 78% 50%;
+  --primary-foreground:  0 0% 100%;
+  --secondary:           35 40% 93%;
+  --secondary-foreground: 18 15% 11%;
+  --muted:               35 40% 93%;
+  --muted-foreground:    25 8% 55%;
+  --border:              30 20% 88%;
+  --input:               30 20% 88%;
+  --ring:                27 78% 50%;
+  --destructive:         0 84.2% 60.2%;
+
+  /* Sidebar */
+  --sidebar:             40 50% 97%;
+  --sidebar-foreground:  18 15% 11%;
+  --sidebar-primary:     27 78% 50%;
+  --sidebar-accent:      35 40% 93%;
+  --sidebar-border:      30 20% 88%;
+}
+
+/* ─── Color tokens — Dark mode ────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+}
+
+.dark, [data-theme="dark"] {
+  /* Page backgrounds */
+  --bg:          #1c1917;             /* hsl(24 10% 10%) */
+  --bg-alt:      #141210;
+  --bg-footer:   #0e0d0b;
+
+  /* Surfaces */
+  --card:        #252220;             /* hsl(24 8% 14%) */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-strong: rgba(255, 255, 255, 0.14);
+  --popover:     #252220;
+  --input-bg:    #2e2a27;
+  --input-border: rgba(255, 255, 255, 0.12);
+  --nav-bg:      rgba(28, 25, 22, 0.92);
+  --nav-border:  rgba(255, 255, 255, 0.06);
+
+  /* Text */
+  --fg1:         #f2ece6;             /* hsl(30 25% 93%) — primary */
+  --fg2:         #c4b0a6;             /* secondary */
+  --fg3:         #8a7a70;             /* muted */
+  --fg4:         #4a3c34;             /* faint */
+
+  /* Accent unchanged */
+  --accent:      oklch(0.58 0.17 40);
+  --accent-text: oklch(0.72 0.17 40); /* brighter on dark */
+  --accent-bg:   oklch(0.24 0.06 40);
+  --accent-glow: oklch(0.55 0.17 40 / 0.30);
+  --accent-light: oklch(0.30 0.08 40);
+
+  /* Semantic HSL vars */
+  --background:          24 10% 10%;
+  --foreground:          30 25% 93%;
+  --card-hsl:            24 8% 14%;
+  --card-foreground:     30 25% 93%;
+  --primary:             27 78% 50%;
+  --primary-foreground:  0 0% 100%;
+  --secondary:           24 8% 18%;
+  --secondary-foreground: 30 25% 93%;
+  --muted:               24 8% 18%;
+  --muted-foreground:    25 8% 53%;
+  --border:              24 8% 18%;
+  --input:               24 8% 18%;
+  --ring:                27 78% 50%;
+  --destructive:         0 62.8% 30.6%;
+
+  /* Sidebar */
+  --sidebar:             24 8% 12%;
+  --sidebar-foreground:  30 25% 93%;
+  --sidebar-primary:     27 78% 50%;
+  --sidebar-accent:      24 8% 18%;
+  --sidebar-border:      24 8% 18%;
+}
+
+/* ─── Shadows / Elevation ────────────────────────────────── */
+:root {
+  --shadow-card:      0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-setup:     0 24px 80px rgba(15,23,42,0.08);
+  --shadow-popular:   0 24px 60px oklch(0.55 0.17 40 / 0.20);
+  --shadow-btn:       0 10px 30px oklch(0.55 0.17 40 / 0.30);
+}
+
+/* ─── Spacing scale ──────────────────────────────────────── */
+:root {
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-25: 100px;
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes lobsterDrift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes lobsterHeroBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-16px) rotate(2deg); }
+}
+
+@keyframes cloudDrift {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(40px); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* ─── Setup shell background ─────────────────────────────── */
+.setup-shell {
+  background:
+    radial-gradient(circle at top left,  rgba(34,211,238,0.16), transparent 34%),
+    radial-gradient(circle at top right, rgba(16,185,129,0.14), transparent 26%),
+    linear-gradient(180deg, #f7f4ee 0%, #f5f7fb 48%, #eef8f8 100%);
+}
+
+.dark .setup-shell,
+[data-theme="dark"] .setup-shell {
+  background:
+    radial-gradient(circle at top left,  rgba(34,211,238,0.08), transparent 34%),
+    radial-gradient(circle at top right, rgba(16,185,129,0.07), transparent 26%),
+    linear-gradient(180deg, hsl(240 10% 5%) 0%, hsl(240 8% 7%) 48%, hsl(240 6% 9%) 100%);
+}

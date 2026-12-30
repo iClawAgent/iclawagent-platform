@@ -1,0 +1,32 @@
+node_modules
+.env
+.env.*
+!.env.example
+dist
+coverage
+*.tsbuildinfo
+
+# Next.js
+.next
+out
+
+# Cloudflare Pages / Wrangler
+.vercel
+.wrangler
+.dev.vars
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Turbo
+.turbo
+
+# Supabase cli temp files
+supabase/.temp
+

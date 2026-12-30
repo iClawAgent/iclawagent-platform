@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 16px 20px; background: #1c1917; font-family: 'Inter', sans-serif; display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .label { font-family: ui-monospace, monospace; font-size: 9px; color: #4a3c34; text-align: center; }
+  @keyframes lobsterDrift { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-14px) rotate(3deg)} }
+  @keyframes lobsterHeroBob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-16px) rotate(2deg)} }
+  @keyframes cloudDrift { 0%{transform:translateX(0)} 100%{transform:translateX(40px)} }
+  @keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+</style></head>
+<body>
+  <div class="item">
+    <div style="animation: lobsterHeroBob 5s ease-in-out infinite; filter: drop-shadow(0 6px 12px oklch(0.55 0.17 40 / 0.22))">
+      <svg width="80" height="80" viewBox="0 0 340 340" style="overflow:visible" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0,-34)">
+          <ellipse cx="170" cy="156" rx="56" ry="72" fill="oklch(0.68 0.18 40)" stroke="oklch(0.44 0.18 40)" stroke-width="4"/>
+          <path d="M150 218 Q170 232 190 218 L196 234 Q170 248 144 234 Z" fill="oklch(0.68 0.18 40)" stroke="oklch(0.44 0.18 40)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M111 148 C93 153, 82 170, 84 188 C86 208, 102 221, 120 220 C135 219, 146 209, 149 194 C145 193, 140 190, 137 186 C141 182, 144 177, 146 171 C142 158, 129 148, 111 148 Z" fill="oklch(0.68 0.18 40)" stroke="oklch(0.44 0.18 40)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M229 148 C247 153, 258 170, 256 188 C254 208, 238 221, 220 220 C205 219, 194 209, 191 194 C195 193, 200 190, 203 186 C199 182, 196 177, 194 171 C198 158, 211 148, 229 148 Z" fill="oklch(0.68 0.18 40)" stroke="oklch(0.44 0.18 40)" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="149" cy="143" r="9" fill="#3A1F17"/>
+          <circle cx="191" cy="143" r="9" fill="#3A1F17"/>
+          <circle cx="151" cy="140" r="3" fill="#FFF"/>
+          <circle cx="193" cy="140" r="3" fill="#FFF"/>
+          <ellipse cx="134" cy="158" rx="10" ry="6" fill="oklch(0.88 0.10 32)"/>
+          <ellipse cx="206" cy="158" rx="10" ry="6" fill="oklch(0.88 0.10 32)"/>
+          <path d="M158 165 Q170 174 182 165" fill="none" stroke="#3A1F17" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="label">lobsterHeroBob<br>5s ease-in-out ∞</div>
+  </div>
+
+  <div class="item">
+    <div style="animation: lobsterDrift 7s ease-in-out 1s infinite; opacity:0.7">
+      <svg width="50" height="50" viewBox="0 0 340 340" style="overflow:visible;transform:rotate(18deg)" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0,-34)">
+          <ellipse cx="170" cy="156" rx="56" ry="72" fill="oklch(0.68 0.18 52)" stroke="oklch(0.44 0.18 52)" stroke-width="4"/>
+          <circle cx="149" cy="143" r="9" fill="#3A1F17"/>
+          <circle cx="191" cy="143" r="9" fill="#3A1F17"/>
+          <path d="M111 148 C93 153, 82 170, 84 188 C86 208, 102 221, 120 220 C135 219, 146 209, 149 194 C145 193, 140 190, 137 186 C141 182, 144 177, 146 171 C142 158, 129 148, 111 148 Z" fill="oklch(0.68 0.18 52)" stroke="oklch(0.44 0.18 52)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M229 148 C247 153, 258 170, 256 188 C254 208, 238 221, 220 220 C205 219, 194 209, 191 194 C195 193, 200 190, 203 186 C199 182, 196 177, 194 171 C198 158, 211 148, 229 148 Z" fill="oklch(0.68 0.18 52)" stroke="oklch(0.44 0.18 52)" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="label">lobsterDrift<br>7s ease-in-out ∞</div>
+  </div>
+
+  <div class="item">
+    <div style="overflow:hidden; width:120px;">
+      <div style="animation: cloudDrift 6s linear infinite; display:inline-block;">
+        <svg width="120" height="66" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+          <g fill="rgba(90,90,106,0.8)">
+            <circle cx="50" cy="70" r="28"/>
+            <circle cx="80" cy="50" r="34"/>
+            <circle cx="120" cy="45" r="38"/>
+            <circle cx="155" cy="65" r="30"/>
+            <rect x="40" y="70" width="130" height="30" rx="15"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="label">cloudDrift<br>linear 26–40s ∞</div>
+  </div>
+
+  <div class="item">
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:6px; background:#252220; border-radius:99px; padding:6px 12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="width:8px; height:8px; border-radius:99px; background:rgba(16,185,129,0.9); animation:pulseDot 2s ease-in-out infinite;"></div>
+        <span style="font-size:12px; color:#f2ece6; font-weight:500">running</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:#252220; border-radius:99px; padding:6px 12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="width:8px; height:8px; border-radius:99px; background:rgba(255,255,255,0.25);"></div>
+        <span style="font-size:12px; color:#8a7a70; font-weight:500">stopped</span>
+      </div>
+    </div>
+    <div class="label">pulseDot<br>2s ease-in-out ∞</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Per-operator values (OCIDs, IPs, email) and generated output — never commit.
+poc.env
+poc.state
+out/

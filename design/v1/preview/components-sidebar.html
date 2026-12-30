@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { margin: 0; background: #141210; display: flex; height: 360px; font-family: 'Inter', sans-serif; }
+  .sidebar { width: 220px; background: hsl(24,8%,12%); border-right: 1px solid hsl(24,8%,18%); display: flex; flex-direction: column; flex-shrink: 0; }
+  .logo-row { display: flex; align-items: center; gap: 8px; padding: 16px 14px; }
+  .divider { height: 1px; background: hsl(24,8%,18%); margin: 0; }
+  nav { padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+  .link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background 0.12s; color: hsl(25,8%,53%); }
+  .link.active { background: hsl(24,8%,18%); color: hsl(30,25%,93%); }
+  .link:hover { background: rgba(255,255,255,0.04); color: hsl(30,25%,93%); }
+  .footer { margin-top: auto; padding: 10px 14px; }
+  .avatar { width: 28px; height: 28px; border-radius: 999px; background: hsl(186,60%,20%); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: hsl(186,88%,70%); flex-shrink: 0; }
+  .content { flex: 1; background: #1c1917; padding: 20px; color: #f2ece6; }
+  .stat-card { background: #252220; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+</style></head>
+<body>
+  <div class="sidebar">
+    <div class="logo-row">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 361 362">
+        <rect x="13" y="13" width="335" height="335" rx="56" fill="oklch(0.55 0.18 40)" />
+        <path d="M165.75 99.844L164.047 112.25L168.141 111.75L172.781 111.5L177.969 111.5L182.656 111.75L190.531 113L198.688 115.813L207.031 121.031L216.156 129.656L222.531 136.313L230.625 133.594L228.25 126.156L214.75 112.656L203.313 106L190.531 113Z" fill-rule="evenodd" fill="none"/>
+        <path d="M165.75 99.844L162.75 100.406L157.5 114L154.672 115.109L147.219 119.094L138.75 125.938L128.875 139.563L124.703 148.469L122.906 155.219L119.875 158.875L109.281 159.547L99.734 161.172L88.969 166.688L79.25 176.125L73.5 184.781L70.625 196.391L70.25 204.688L71 211.906L75.859 224.484L83.094 233.594L91.438 240.109L100 244.25L109.703 245.938L121.938 245.578L131.828 242.953L141.875 237.313L151.875 229.406L160.656 220.156L171.75 204.281L181.453 188.672L190.984 175.281L202.781 163.094L216.969 166.844L221.703 164.578L228.25 162.125L238.563 160.063L247.375 160.109L252.75 162.344L247.594 166.094L237.25 178.594L234 187.219L238.875 192L245.563 186.438L256 173.594L268.281 166.375L271.625 164.313L271 156.781L260.563 151.531L247.016 148.063L234.781 148.625L224.281 150.875L210.219 158.125L196.266 169.234L185.5 183.422L176.875 196.391L168.25 209.469L157.109 224.281L144.234 236.063L129.359 243.859L115.938 246L104.219 245.375L92.813 240.969L81.656 232.156L71.5 213.844L70.375 199.047L73 185.969L81.422 173.531L91.453 164.922L104.344 160.188L116.828 159.391L122.406 156.313L124.031 150.625L127.125 142.938L133.094 132.344L142.828 122.297L154.672 115.109L164.047 112.25L172.781 111.5L182.656 111.75L198.688 115.813L216.156 129.656L222.531 136.313L230.234 134.438L228.25 126.156L217.75 115.094L207.531 108.109L194.656 102.422L182.563 99.469L174.75 99L168.75 99.422Z" fill-rule="evenodd" fill="#ffffff"/>
+      </svg>
+      <span style="font-family:'Fraunces',serif; font-size:16px; font-weight:500; color:hsl(30,25%,93%); letter-spacing:-0.02em">iClawAgent</span>
+    </div>
+    <div class="divider"></div>
+    <nav id="nav"></nav>
+    <div class="divider"></div>
+    <div class="footer">
+      <div style="display:flex; align-items:center; gap:8px; padding:6px 0;">
+        <div class="avatar">A</div>
+        <div style="min-width:0;">
+          <div style="font-size:12px; font-weight:500; color:hsl(30,25%,93%); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">alex@example.com</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:flex-end; margin-top:4px;">
+        <div style="font-size:12px; color:hsl(25,8%,53%); cursor:pointer; display:flex; align-items:center; gap:4px;">
+          <i data-lucide="log-out" style="width:13px;height:13px;"></i> Sign out
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div style="font-family:'Fraunces',serif; font-size:22px; font-weight:400; color:#f2ece6; margin-bottom:14px; letter-spacing:-0.02em">Good morning, Alex.</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+      <div class="stat-card">
+        <div style="font-size:11px; color:#8a7a70; margin-bottom:4px">Daily quota</div>
+        <div style="font-size:20px; font-weight:700; color:#f2ece6">8</div>
+        <div style="font-size:11px; color:#8a7a70; margin-top:2px">messages/day</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:11px; color:#8a7a70; margin-bottom:4px">Telegram</div>
+        <div style="font-size:20px; font-weight:700; color:#f2ece6">Connected</div>
+        <div style="font-size:11px; color:#8a7a70; margin-top:2px">@example_bot</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:11px; color:#8a7a70; margin-bottom:4px">Instances</div>
+        <div style="font-size:20px; font-weight:700; color:#f2ece6">1 <span style="font-size:12px; font-weight:400">running</span></div>
+        <div style="font-size:11px; color:#8a7a70; margin-top:2px">1 total</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const links = [
+      { label: 'Dashboard', icon: 'layout-dashboard', active: true },
+      { label: 'Setup', icon: 'wrench' },
+      { label: 'Skills', icon: 'puzzle' },
+      { label: 'Workspace', icon: 'file-text' },
+      { label: 'Backups', icon: 'hard-drive' },
+      { label: 'Settings', icon: 'settings' },
+      { label: 'Telegram', icon: 'message-square' },
+    ];
+    const nav = document.getElementById('nav');
+    nav.innerHTML = links.map(l => `<div class="link${l.active ? ' active' : ''}"><i data-lucide="${l.icon}" style="width:15px;height:15px;flex-shrink:0;"></i>${l.label}</div>`).join('');
+    lucide.createIcons();
+  </script>
+</body>
+</html>

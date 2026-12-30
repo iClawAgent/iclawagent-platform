@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  body { margin: 0; padding: 16px; background: #fbf7f0; font-family: ui-monospace, monospace; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  .swatch { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.1); }
+  .label { font-size: 11px; color: #8a7d73; }
+  .val { font-size: 10px; color: #c4b5aa; margin-top: 2px; }
+</style></head>
+<body>
+  <script>
+    const swatches = [
+      { name: '--bg', color: '#fbf7f0', note: 'Page bg' },
+      { name: '--bg-alt', color: '#f3ede6', note: 'Alt bg' },
+      { name: '--card', color: '#ffffff', note: 'Card surface' },
+      { name: '--input-bg', color: '#f5f0ea', note: 'Input background' },
+      { name: '--fg1', color: '#201815', note: 'Primary text' },
+      { name: '--fg2', color: '#4a4037', note: 'Secondary text' },
+      { name: '--fg3', color: '#8a7d73', note: 'Muted text' },
+      { name: '--fg4', color: '#c4b5aa', note: 'Faint text' },
+      { name: 'border', color: 'hsl(30,20%,88%)', note: 'Default border' },
+      { name: 'footer', color: '#faf4eb', note: 'Footer bg' },
+    ];
+    swatches.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'swatch';
+      div.innerHTML = `<div class="dot" style="background:${s.color}"></div><div><div class="label">${s.name}</div><div class="val">${s.note}</div></div>`;
+      document.body.appendChild(div);
+    });
+  </script>
+</body>
+</html>

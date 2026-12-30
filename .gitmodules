@@ -1,0 +1,3 @@
+[submodule "iclawagent-app/packages/iclaw-openclaw-proxy"]
+	path = iclawagent-app/packages/iclaw-openclaw-proxy
+	url = https://github.com/iClawAgent/iclaw-openclaw-proxy.git

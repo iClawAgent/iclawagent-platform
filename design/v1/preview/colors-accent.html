@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>
+  body { margin: 0; padding: 16px; background: #1c1917; font-family: ui-monospace, monospace; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  .swatch { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.08); }
+  .label { font-size: 11px; color: #8a7a70; }
+  .val { font-size: 10px; color: #4a3c34; margin-top: 2px; font-size: 9px; }
+</style></head>
+<body>
+  <script>
+    const swatches = [
+      { name: 'accent', color: 'oklch(0.58 0.17 40)', note: 'Primary CTA / button' },
+      { name: 'accent-text (dark)', color: 'oklch(0.72 0.17 40)', note: 'Headings on dark' },
+      { name: 'accent-text (light)', color: 'oklch(0.56 0.17 40)', note: 'Headings on light' },
+      { name: 'accent-bg', color: 'oklch(0.24 0.06 40)', note: 'Highlight card bg' },
+      { name: 'accent-glow', color: 'oklch(0.55 0.17 40 / 0.30)', note: 'Button shadow' },
+      { name: 'accent-light-dark', color: 'oklch(0.30 0.08 40)', note: 'Tinted bg dark' },
+      { name: 'accent-light-light', color: 'oklch(0.94 0.04 40)', note: 'Tinted bg light' },
+      { name: 'ClawLogo fill', color: 'oklch(0.55 0.18 18)', note: 'Logo bg (hue 18)' },
+      { name: 'brand hue=40', color: 'oklch(0.55 0.18 40)', note: 'Nav ClawLogo' },
+    ];
+    swatches.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'swatch';
+      div.innerHTML = `<div class="dot" style="background:${s.color}"></div><div><div class="label">${s.name}</div><div class="val">${s.note}</div></div>`;
+      document.body.appendChild(div);
+    });
+  </script>
+</body>
+</html>

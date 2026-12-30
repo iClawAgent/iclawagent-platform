@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+.next
+**/.next
+**/dist
+coverage
+.git
+.github
+*.md
+tests
+scripts
+supabase
+apps
+.env*
+vitest.config*.ts
+**/*.tsbuildinfo

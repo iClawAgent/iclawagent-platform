@@ -1,0 +1,110 @@
+# REFERENCE ONLY. This workflow is kept to show how the project was built and deployed.
+# The project is paused, the sites it deployed are no longer maintained, and this repository
+# has none of the secrets it needs. Its automatic triggers were removed; do not run it.
+
+name: Deploy Portal Web (Cloudflare Pages)
+
+on:
+  # Original automatic trigger, disabled in this public snapshot:
+  # push:
+  #   branches:
+  #     - dev
+  #   paths:
+  #     - "iclawagent-app/apps/portal-web/**"
+  #     - "iclawagent-app/packages/shared/**"
+  #     - "iclawagent-app/scripts/pages-build.mjs"
+  #     - ".github/workflows/deploy-portal-web.yml"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Deploy target (production requires running from main)"
+        type: choice
+        options:
+          - dev
+          - production
+        default: dev
+
+concurrency:
+  group: deploy-portal-web-${{ github.event_name == 'push' && 'dev' || inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'push' && 'dev' || inputs.environment }}
+    env:
+      DEPLOY_ENV: ${{ github.event_name == 'push' && 'dev' || inputs.environment }}
+    defaults:
+      run:
+        working-directory: iclawagent-app
+
+    steps:
+      - name: Guard - production deploys only from main
+        if: env.DEPLOY_ENV == 'production' && github.ref != 'refs/heads/main'
+        working-directory: .
+        run: |
+          echo "::error::Production deploys must be run from the main branch (got ${{ github.ref }})"
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: iclawagent-app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared package
+        run: pnpm --filter @iclawagent/shared build
+
+      - name: Write .env.production from environment secret
+        env:
+          APP_ENV_FILE: ${{ secrets.PORTAL_WEB_ENV }}
+        run: |
+          if [ -z "$APP_ENV_FILE" ]; then
+            echo "::error::Secret PORTAL_WEB_ENV is empty for environment '$DEPLOY_ENV'"
+            exit 1
+          fi
+          printf '%s\n' "$APP_ENV_FILE" > apps/portal-web/.env.production
+
+      - name: Build for Cloudflare Pages
+        run: pnpm --filter @iclawagent/portal-web pages:build
+
+      - name: Deploy to Cloudflare Pages
+        working-directory: iclawagent-app/apps/portal-web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$DEPLOY_ENV" = "production" ]; then BRANCH=main; else BRANCH=dev; fi
+          pnpm exec wrangler pages deploy .vercel/output/static \
+            --project-name=iclawagent-portal \
+            --branch="$BRANCH" \
+            --commit-dirty=true
+
+      - name: Deployment summary
+        working-directory: .
+        run: |
+          {
+            echo "## Portal Web deployed"
+            echo ""
+            echo "- Environment: \`$DEPLOY_ENV\`"
+            if [ "$DEPLOY_ENV" = "production" ]; then
+              echo "- URL: https://iclawagent.com"
+            else
+              echo "- URL: https://dev.iclawagent-portal.pages.dev"
+            fi
+            echo "- Ref: \`${{ github.ref_name }}\` @ \`${{ github.sha }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

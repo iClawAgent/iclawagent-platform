@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iClawAgent — Mobile Web Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    html { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
+    body { font-family: 'Inter', sans-serif; background: #1c1917; }
+    html[data-theme="light"] body { background: #fbf7f0; }
+
+    :root {
+      --ff-display: 'Fraunces', Georgia, serif;
+      --ff-sans: 'Inter', system-ui, sans-serif;
+      --ff-mono: ui-monospace, 'Menlo', 'SFMono-Regular', monospace;
+    }
+
+    @keyframes lobsterDrift    { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-14px) rotate(3deg)} }
+    @keyframes lobsterHeroBob  { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-16px) rotate(2deg)} }
+    @keyframes cloudDrift      { 0%{transform:translateX(0)} 100%{transform:translateX(40px)} }
+    @keyframes pulseDot        { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    /* Screen switcher pill — adapts on mobile */
+    .screen-switcher {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 4px;
+      background: rgba(20,18,16,0.92);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 5px; border-radius: 999px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      z-index: 9999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.40);
+      max-width: calc(100vw - 24px);
+    }
+    html[data-theme="light"] .screen-switcher {
+      background: rgba(255,255,255,0.95);
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+    .screen-btn {
+      padding: 8px 16px; border: none; border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      background: transparent; color: rgba(255,255,255,0.55);
+      white-space: nowrap; min-height: 32px;
+    }
+    html[data-theme="light"] .screen-btn { color: rgba(0,0,0,0.50); }
+    .screen-btn.active { background: oklch(0.58 0.17 40); color: #fff; }
+    html[data-theme="light"] .screen-btn.active { color: #fff; }
+    .screen-btn:hover:not(.active) { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); }
+    html[data-theme="light"] .screen-btn:hover:not(.active) { background: rgba(0,0,0,0.05); color: rgba(0,0,0,0.85); }
+
+    @media (max-width: 480px) {
+      .screen-btn { padding: 7px 12px; font-size: 11px; }
+    }
+
+    /* Dashboard layout */
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .dashboard-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    @media (max-width: 768px) {
+      .dashboard-layout { flex-direction: column; }
+    }
+
+    button:focus, select:focus, a:focus, input:focus { outline: none; }
+    button { font-family: 'Inter', sans-serif; }
+
+    /* Smooth-ish reflow on resize */
+    body, button, a, input, select { -webkit-tap-highlight-color: transparent; }
+  </style>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="80" fill="#1c1917"/>
+      <rect x="10" y="10" width="22" height="22" rx="4" fill="oklch(0.55 0.18 40)"/>
+      <rect x="36" y="14" width="50" height="5" rx="2" fill="#f2ece6" opacity="0.7"/>
+      <rect x="36" y="23" width="35" height="4" rx="2" fill="#8a7a70"/>
+      <rect x="10" y="38" width="100" height="12" rx="3" fill="#252220"/>
+      <rect x="10" y="54" width="30" height="10" rx="3" fill="#252220"/>
+      <rect x="44" y="54" width="30" height="10" rx="3" fill="#252220"/>
+      <rect x="78" y="54" width="30" height="10" rx="3" fill="#252220"/>
+    </svg>
+  </template>
+  <script>
+    // Apply persisted theme before paint to avoid flash
+    try {
+      const t = localStorage.getItem("iclaw-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.style.colorScheme = t;
+      document.body && (document.body.style.background = t === "dark" ? "#1c1917" : "#fbf7f0");
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="theme.jsx"></script>
+  <script type="text/babel" src="LobsterScene.jsx"></script>
+  <script type="text/babel" src="Landing.jsx"></script>
+  <script type="text/babel" src="Sidebar.jsx"></script>
+  <script type="text/babel" src="Dashboard.jsx"></script>
+  <script type="text/babel" src="Onboarding.jsx"></script>
+
+  <script type="text/babel">
+    const SCREENS = ["landing", "setup", "dashboard"];
+    const LABELS  = { landing: "Landing", setup: "Setup", dashboard: "Dashboard" };
+
+    function App() {
+      const [screen, setScreen] = React.useState(
+        () => { try { return localStorage.getItem("iclaw-ds-screen") || "landing"; } catch { return "landing"; } }
+      );
+      const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+      function navigate(s) {
+        // Map any sidebar id we don't render to dashboard
+        const known = ["landing", "setup", "dashboard"];
+        const target = known.includes(s) ? s : "dashboard";
+        setScreen(target);
+        try { localStorage.setItem("iclaw-ds-screen", target); } catch {}
+        setMobileMenuOpen(false);
+      }
+
+      return (
+        <ThemeProvider>
+          {screen === "landing" && <Landing onNavigate={navigate}/>}
+
+          {screen === "setup" && <Onboarding onNavigate={navigate}/>}
+
+          {screen === "dashboard" && (
+            <div className="dashboard-layout">
+              <Sidebar
+                active="dashboard"
+                onNavigate={navigate}
+                mobileOpen={mobileMenuOpen}
+                onMobileClose={() => setMobileMenuOpen(false)}
+              />
+              <div className="dashboard-main">
+                <Dashboard
+                  onNavigate={navigate}
+                  onMobileMenuOpen={() => setMobileMenuOpen(true)}
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="screen-switcher">
+            {SCREENS.map(s => (
+              <button key={s} className={`screen-btn${screen === s ? " active" : ""}`} onClick={() => navigate(s)}>
+                {LABELS[s]}
+              </button>
+            ))}
+          </div>
+        </ThemeProvider>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App/>);
+  </script>
+</body>
+</html>

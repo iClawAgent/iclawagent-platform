@@ -1,0 +1,15 @@
+#cloud-config
+# PoC-0 控制主機（Oracle A1）首次開機設定。
+# - 不改 Oracle Ubuntu image 內建的 iptables（/etc/iptables/rules.v4 預設只收 SSH 與 ESTABLISHED），
+#   WireGuard 由 A1 主動連出，回程封包屬 ESTABLISHED，不需要開 inbound。
+# - 不用 UFW：在 Oracle Ubuntu image 上可能導致無法開機（見 docs/environment/03 §5.6）。
+# - 私鑰只存在本機 /etc/wireguard/privatekey，wg0.conf 以 PostUp 讀取，不寫進設定檔。
+package_update: true
+package_upgrade: true
+packages:
+  - wireguard-tools
+  - jq
+  - curl
+runcmd:
+  - [sh, -c, 'umask 077; [ -s /etc/wireguard/privatekey ] || wg genkey > /etc/wireguard/privatekey']
+  - [sh, -c, 'wg pubkey < /etc/wireguard/privatekey > /etc/wireguard/publickey; chmod 644 /etc/wireguard/publickey']
